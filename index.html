@@ -297,15 +297,17 @@ function esc(s){var e=document.createElement("div");e.textContent=String(s==null
  io.observe($("quote"));io.observe($("book"))})();
 
 var lines=[];
+function niceDate(v){var p=v.split("-");if(p.length!=3)return v;var d=new Date(+p[0],p[1]-1,+p[2]);return d.toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+$("form").addEventListener("input",function(ev){if(ev.target.getAttribute("aria-invalid")=="true")ev.target.setAttribute("aria-invalid","false")});
 $("go").onclick=function(){var q=calc(),e=$("err");e.textContent="";
  var need=[["dt","the date"],["ad","the address"],["nm","your name"],["ph","your mobile"],["em","a valid email"]],miss=[];
  need.forEach(function(f){var el=$(f[0]),v=el.value.trim(),bad=!v||(f[0]=="em"&&!/^\S+@\S+\.\S+$/.test(v));el.setAttribute("aria-invalid",bad?"true":"false");if(bad)miss.push(f)});
  if(miss.length){var w=miss.map(function(m){return m[1]});e.textContent="Please add "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0])+".";$(miss[0][0]).focus();return}
  if(!$("ag").checked){e.textContent="Please tick the box to accept the terms.";$("ag").focus();return}
- lines=["Name: "+$("nm").value.trim(),"Mobile: "+$("ph").value.trim(),"Email: "+$("em").value.trim(),"Address: "+$("ad").value.trim(),"Date: "+$("dt").value+" "+$("tm").value,"Bedrooms: "+$("bd").value,"Bathrooms: "+$("ba").value,"Extras: "+(q.names.join(", ")||"none"),"Access notes: "+($("nt").value.trim()||"none"),"Total: "+money(q.total),"Deposit: "+money(q.deposit),"Terms and balance charge accepted: yes"];
- var mail="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Clean booking "+$("dt").value+" - "+$("nm").value.trim())+"&body="+encodeURIComponent(lines.join("\n"));
+ lines=["Name: "+$("nm").value.trim(),"Mobile: "+$("ph").value.trim(),"Email: "+$("em").value.trim(),"Address: "+$("ad").value.trim(),"Date: "+niceDate($("dt").value)+" "+$("tm").value,"Bedrooms: "+$("bd").value,"Bathrooms: "+$("ba").value,"Extras: "+(q.names.join(", ")||"none"),"Access notes: "+($("nt").value.trim()||"none"),"Total: "+money(q.total),"Deposit: "+money(q.deposit),"Terms and balance charge accepted: yes"];
+ var mail="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Clean booking "+niceDate($("dt").value)+" - "+$("nm").value.trim())+"&body="+encodeURIComponent(lines.join("\n"));
  var o=$("done");
- o.innerHTML="<h3>One last step</h3><p>"+esc($("dt").value)+" at "+esc($("tm").value)+", "+esc($("ad").value)+".<br>Total "+money(q.total)+", deposit "+money(q.deposit)+".</p>"+
+ o.innerHTML="<h3>One last step</h3><p>"+esc(niceDate($("dt").value))+" at "+esc($("tm").value)+", "+esc($("ad").value)+".<br>Total "+money(q.total)+", deposit "+money(q.deposit)+".</p>"+
   "<p>Send your request to confirm the booking"+(PAY_LINK?", then pay the deposit":"")+".</p>"+
   "<div class='acts'><a class='btn' href='"+esc(mail)+"'>Send booking request</a>"+
   (PAY_LINK?"<a class='btn' target='_blank' rel='noopener' href='"+esc(PAY_LINK)+"'>Pay deposit "+money(q.deposit)+"</a>":"")+
