@@ -209,3 +209,5 @@ footer nav a{color:#d6e4e4;text-decoration:none}footer nav a:hover{text-decorati
  .pfd summary.btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .mk{width:40px;height:40px;flex:none;display:block}@media(max-width:600px){.logo .mk{width:34px;height:34px}}
