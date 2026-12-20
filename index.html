@@ -17,79 +17,88 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4a5e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23f6dca0'%3ES%26amp;L%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="w"><a class="logo" href="#top">Salt &amp; Linen</a>
-<div class="nl"><a href="#services">Services</a><a href="#quiet">Off season</a><a href="#pricing">Pricing</a><a href="#hosts">Several listings</a><a href="#faq">FAQ</a><a class="btn" href="#book">Book a clean</a></div></div></nav>
+<div class="nl"><a href="#services">What we do</a><a href="#pricing">Prices</a><a href="#faq">Questions</a><a href="#hosts">Several listings</a><a class="btn" href="#book">Book a clean</a></div></div></nav>
 
-<header class="hero" id="top"><div class="sun" aria-hidden="true"></div><div class="w">
-<div><h1>Every guest arrives to a spotless home.</h1>
-<p>Turnover cleaning for Airbnb hosts on Sydney’s Northern Beaches. Hotel-standard linen, bathrooms and kitchens, finished on time between check-out and check-in.</p>
-<div class="cta"><a class="btn" href="#book">Book a clean</a><a class="btn ghost" href="#pricing">See prices</a></div>
-<ul class="trust"><li>Manly to Palm Beach</li><li>Photo report after every clean</li><li>Free changes up to 24 hours out</li></ul></div>
-<div class="qc" id="quote"><h2>Get an instant quote</h2><p class="sub">Prices include GST.</p>
+<header class="hero" id="top"><div class="w">
+<div class="intro"><p class="kicker">Airbnb cleaning, Manly to Palm Beach</p>
+<h1>Your place turned around before the next guests show up.</h1>
+<p>We strip and remake the beds, scrub the bathrooms, reset the kitchen, take the bins out and send you photos before we lock up. You get a price below before you book anything.</p>
+<div class="cta"><a class="btn" href="#book">Book a clean</a><a class="txt" href="#pricing">See all prices</a></div>
+<p class="small">Free changes up to 24 hours before. Prices include GST.</p></div>
+<div class="qc" id="quote"><h2>What will it cost?</h2>
 <label for="sv">Service</label><select id="sv"><option value="turn">Turnover clean</option><option value="deep">Deep clean</option><option value="check">Empty-home check</option></select>
 <div class="two" id="sizes"><div><label for="bd">Bedrooms</label><select id="bd"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
 <div><label for="ba">Bathrooms</label><select id="ba"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
+<details class="more" id="xw"><summary id="xs">Add extras</summary>
 <div class="extras" id="extras">
 <label class="ck"><input type="checkbox" id="lw" data-p="30" data-n="Linen wash and remake"><span>Linen wash and remake<small>We wash your linen and remake the beds</small></span><em>+$30</em></label>
-<label class="ck"><input type="checkbox" id="lh" data-per="20" data-n="Linen hire"><span>Linen hire<small>We supply fresh sheets and towels</small></span><em id="lhp">+$40</em></label>
+<label class="ck"><input type="checkbox" id="lh" data-per="20" data-n="Linen hire"><span>Linen hire<small>We bring fresh sheets and towels</small></span><em id="lhp">+$40</em></label>
 <label class="ck"><input type="checkbox" data-p="15" data-n="Restock guest supplies"><span>Restock guest supplies<small>Toilet paper, soap, coffee. Supplies at cost</small></span><em>+$15</em></label>
 <label class="ck"><input type="checkbox" data-p="40" data-n="Oven clean">Oven clean<em>+$40</em></label>
 <label class="ck"><input type="checkbox" data-p="25" data-n="Fridge clean">Fridge clean<em>+$25</em></label>
-<label class="ck"><input type="checkbox" id="sd">Same-day turnaround<em>+20%</em></label></div>
-<label class="ck"><input type="checkbox" id="wc"><span>Add a window clean<small>By Tidewater Windows, 10% off with a clean</small></span><em id="wcp"></em></label>
+<label class="ck"><input type="checkbox" id="sd">Same-day turnaround<em>+20%</em></label></div></details>
+<label class="ck win"><input type="checkbox" id="wc"><span>Do the windows too<small>Done by Tidewater Windows, 10% off with a clean</small></span><em id="wcp"></em></label>
 <div class="wn hidden" id="wnb"><input type="number" id="wn" min="1" max="80" value="10" inputmode="numeric" aria-label="Number of windows"><span>windows, inside and out</span></div>
-<div class="tot"><span>Total, including GST</span><b id="qt" aria-live="polite">$0</b></div>
-<div class="tot sm"><span>Deposit due at booking (30%)</span><span id="qd"></span></div>
-<a class="btn" href="#book">Continue to booking</a></div>
-</div><svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45C200 95 420 0 720 42S1240 90 1440 40V90H0Z" fill="var(--linen)"/></svg></header>
+<div class="tot"><span>Total, GST in</span><b id="qt" aria-live="polite">$0</b></div>
+<div class="tot sm"><span>Deposit to book (30%)</span><span id="qd"></span></div>
+<a class="btn" href="#book">Book this clean</a></div>
+</div></header>
 
 <main id="main">
-<section id="services"><div class="w"><h2>What we do</h2>
-<p class="lead">One flat price per clean. We work to a written checklist and send photos when we finish, so you can check from anywhere.</p>
-<div class="grid">
-<div class="box"><div class="ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18V8m0 6h18v4M21 14v-2a3 3 0 0 0-3-3H10v5"/><circle cx="6.5" cy="11" r="1.5"/></svg></div><h3>Bedrooms and linen</h3><ul><li>Beds stripped, remade with fresh linen</li><li>Surfaces dusted, floors vacuumed</li><li>Linen hire if you’d rather not store sets</li></ul></div>
-<div class="box"><div class="ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM7 12V6a2 2 0 0 1 4 0M8 19l-1 2m9-2 1 2"/></svg></div><h3>Bathrooms</h3><ul><li>Showers, toilets and basins sanitised</li><li>Mirrors and glass polished</li><li>Towels folded, toiletries restocked</li></ul></div>
-<div class="box"><div class="ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M8 6h.01M8 13v3"/></svg></div><h3>Kitchen and living</h3><ul><li>Benchtops, sink and appliances wiped</li><li>Dishes put away, bins emptied</li><li>Floors mopped</li></ul></div>
-<div class="box"><div class="ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div><h3>Host extras</h3><ul><li>Left-behind items reported</li><li>Damage and low-supply alerts</li><li>Photo checklist after every clean</li></ul></div>
+<section id="services"><div class="w split">
+<div><h2>What we do every turnover</h2>
+<p class="lead">Same list every time, so nothing gets missed. You get photos of each room when we finish, so you can check from wherever you are.</p></div>
+<div class="list">
+<h3>Bedrooms</h3><p>Beds stripped and remade, surfaces dusted, floors vacuumed. If you don't want to store spare sets, hire linen from us.</p>
+<h3>Bathrooms</h3><p>Shower, toilet and basin cleaned and sanitised, mirrors and glass done, towels folded, toiletries topped up.</p>
+<h3>Kitchen and living</h3><p>Benches, sink and appliances wiped, dishes put away, bins emptied, floors mopped.</p>
+<h3>For you</h3><p>We tell you about anything left behind, anything broken and anything running low.</p>
 </div></div></section>
 
-<section class="alt" id="quiet"><div class="w"><h2>When your place isn’t booked</h2>
-<p class="lead">Whole-home listings in Greater Sydney can only be booked for 180 nights a year, so most places sit empty for weeks at a time. We look after them then too.</p>
-<div class="quiet">
-<div class="box"><span class="tag">Off season</span><h3 style="margin-top:12px">Deep clean</h3><b>from $210</b><p>Inside cupboards, skirting boards, windowsills, grout, under furniture. A good reset before your busy season.</p><button class="btn ghost pick" type="button" data-sv="deep">Quote a deep clean</button></div>
-<div class="box"><span class="tag">While empty</span><h3 style="margin-top:12px">Empty-home check</h3><b>$45 a visit</b><p>We air the place out, run taps, flush toilets, check for leaks and pests, collect mail and send you photos.</p><button class="btn ghost pick" type="button" data-sv="check">Book a check</button></div>
-<div class="box"><span class="tag">Longer stays</span><h3 style="margin-top:12px">Mid-stay cleans</h3><b>Turnover price</b><p>Renting for a month or more between Airbnb guests? We can clean weekly or fortnightly while your tenant is in.</p><button class="btn ghost pick" type="button" data-sv="turn">Quote a clean</button></div>
+<section class="alt" id="quiet"><div class="w">
+<h2>When it’s not booked</h2>
+<p class="lead">Whole-home listings in Greater Sydney can only be booked 180 nights a year, so most places sit empty for weeks. We can look after yours then too.</p>
+<div class="rows">
+<div class="row"><div><h3>Deep clean</h3><p>Inside cupboards, skirting boards, sills, grout, under the furniture. A proper reset before the busy season.</p></div><b>from $210</b><button class="txt pick" type="button" data-sv="deep">Price it</button></div>
+<div class="row"><div><h3>Empty-home check</h3><p>We open up, run the taps, flush the toilets, look for leaks and pests, grab the mail and send photos.</p></div><b>$45 a visit</b><button class="txt pick" type="button" data-sv="check">Price it</button></div>
+<div class="row"><div><h3>Mid-stay cleans</h3><p>Got someone in for a month or more? We can come weekly or fortnightly while they’re there.</p></div><b>Same as a turnover</b><button class="txt pick" type="button" data-sv="turn">Price it</button></div>
 </div></div></section>
 
-<section id="how"><div class="w"><h2>How it works</h2>
-<div class="steps">
-<div class="step"><h3>Get your quote</h3><p>Choose the service, size and extras. The price updates as you go.</p></div>
-<div class="step"><h3>Book and pay a deposit</h3><p>Pick the date, start time and when your next guests arrive. We confirm by email.</p></div>
-<div class="step"><h3>We clean</h3><p>We arrive at the agreed time, work through the checklist and send photos.</p></div>
-<div class="step"><h3>Balance billed after</h3><p>Once the clean is marked complete, the remaining balance is charged to your card.</p></div>
-</div></div></section>
-
-<section class="alt" id="pricing"><div class="w"><h2>Simple pricing</h2><p class="lead">Turnover clean with one bathroom, GST included. Each extra bathroom is $30.</p>
-<div class="prices">
-<div class="pc"><span>1 bedroom</span><b>$120</b><small>from</small></div>
-<div class="pc"><span>2 bedrooms</span><b>$160</b><small>from</small></div>
-<div class="pc"><span>3 bedrooms</span><b>$210</b><small>from</small></div>
-<div class="pc"><span>4 bedrooms</span><b>$270</b><small>from</small></div>
-</div>
-<ul class="addons" aria-label="Extras"><li>Linen wash and remake +$30</li><li>Linen hire +$20 a bedroom</li><li>Restock +$15 plus supplies</li><li>Oven +$40</li><li>Fridge +$25</li><li>Same-day +20%</li><li>Deep clean 1.75 × turnover price</li><li>Empty-home check $45</li></ul>
-<p class="note">Window cleaning is done by our sister business <a href="https://craigstarling-eng.github.io/tidewater-windows/">Tidewater Windows</a> at $17 a window inside and out (minimum $120), with 10% off when you book it with a clean.</p></div></section>
+<section id="pricing"><div class="w split">
+<div><h2>Prices</h2>
+<p class="lead">Turnover clean with one bathroom, GST in. Each extra bathroom is $30.</p>
+<p class="note">Windows are done by our sister business <a href="https://craigstarling-eng.github.io/tidewater-windows/">Tidewater Windows</a>: $17 a window inside and out, $120 minimum, and 10% off when you add it to a clean.</p></div>
+<div>
+<table class="pt"><tbody>
+<tr><td>1 bedroom</td><td>From $120</td></tr>
+<tr><td>2 bedrooms</td><td>From $160</td></tr>
+<tr><td>3 bedrooms</td><td>From $210</td></tr>
+<tr><td>4 bedrooms</td><td>From $270</td></tr>
+</tbody></table>
+<h3 class="xh">Extras</h3>
+<table class="pt sm"><tbody>
+<tr><td>Linen wash and remake</td><td>+$30</td></tr>
+<tr><td>Linen hire</td><td>+$20 a bedroom</td></tr>
+<tr><td>Restock guest supplies</td><td>+$15 plus supplies</td></tr>
+<tr><td>Oven</td><td>+$40</td></tr>
+<tr><td>Fridge</td><td>+$25</td></tr>
+<tr><td>Same-day turnaround</td><td>+20%</td></tr>
+<tr><td>Deep clean</td><td>1.75 × turnover price</td></tr>
+<tr><td>Empty-home check</td><td>$45</td></tr>
+</tbody></table></div></div></section>
 
 <section id="photos" class="hidden"><div class="w"><h2>Recent cleans</h2>
 <p class="lead">A few of the photos we send hosts after a clean.</p><div class="gal" id="gal"></div></div></section>
 
 <section id="reviews" class="alt hidden"><div class="w"><h2>What hosts say</h2><div class="revs" id="revs"></div></div></section>
 
-<section id="book"><div class="w"><h2>Book your clean</h2>
-<p class="lead">Your quote carries over from above. Add the details and we’ll confirm by email.</p>
+<section class="alt" id="book"><div class="w"><h2>Book a clean</h2>
+<p class="lead">Your quote comes down from the top. Fill in the rest and we’ll email to confirm. You pay a 30% deposit to lock it in, and we send an invoice for the rest once the clean’s done.</p>
 <div class="layout">
 <div class="box" id="form">
 <div class="two"><div><label for="dt">Clean date</label><input type="date" id="dt" required></div><div><label for="tm">Start time</label><select id="tm"><option>09:00</option><option>10:00</option><option selected>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option></select></div></div>
@@ -101,8 +110,8 @@
 <label for="rp">How often</label><select id="rp"><option value="once">Just this once</option><option value="every">After every checkout</option></select>
 <div id="icb" class="hidden"><label for="ic">Airbnb calendar export link</label><input id="ic" type="url" inputmode="url" placeholder="https://www.airbnb.com.au/calendar/ical/...">
 <p class="note" style="margin-top:6px">In Airbnb, open the listing’s calendar settings, find Sync calendars and copy the export link. We use it to line up a clean after each checkout.</p></div>
-<label for="nt">Access notes <span style="font-weight:500">(optional)</span></label><textarea id="nt" placeholder="Lockbox code location, parking, where the spare linen is kept"></textarea>
-<label class="terms"><input type="checkbox" id="ag">I accept the cancellation terms (free changes up to 24 hours before the clean; inside 24 hours the deposit is kept) and authorise charging the remaining balance to my card after the clean.</label>
+<label for="nt">Access notes <span style="font-weight:500">(optional)</span></label><textarea id="nt" placeholder="Where the lockbox is, parking, where the spare linen lives"></textarea>
+<label class="terms"><input type="checkbox" id="ag">I’m OK with the cancellation terms: changes are free up to 24 hours before the clean, and inside 24 hours the deposit is kept.</label>
 <button class="btn" id="go" type="button">Request booking</button><div class="err" id="err" role="alert"></div></div>
 <div class="box" id="done" hidden tabindex="-1"></div>
 <aside class="box summary" aria-label="Your quote"><h3>Your clean</h3>
@@ -112,39 +121,38 @@
 <a href="#quote">Change the quote</a></aside>
 </div></div></section>
 
-<section class="alt" id="hosts"><div class="w"><h2>Several listings?</h2>
-<p class="lead">Tell us about your properties and we’ll come back with a portfolio rate and a standing schedule built around your checkouts.</p>
+<section id="faq"><div class="w split">
+<div><h2>Questions</h2><p class="lead">Can’t see yours here? Ask in the notes when you book.</p></div>
+<div class="faq">
+<details><summary>How does billing work?</summary><p>You pay a 30% deposit when you book. Once the clean’s done we email you an invoice for the rest.</p></details>
+<details><summary>What if I need to cancel or move a clean?</summary><p>Changes are free up to 24 hours before the clean. Inside 24 hours the deposit is kept.</p></details>
+<details><summary>Do you bring supplies and linen?</summary><p>We bring all the cleaning gear and products. We can wash and remake your own linen, or bring fresh sets with linen hire.</p></details>
+<details><summary>Can you line up cleans with my Airbnb calendar?</summary><p>Yes. Pick “After every checkout” when you book and paste your calendar export link. We use it to plan a clean after each guest leaves.</p></details>
+<details><summary>Will you be done before my guests arrive?</summary><p>Tell us when your next guests check in and the booking form shows a rough finish time. If it’s tight, start earlier or add same-day turnaround.</p></details>
+<details><summary>How do you get in?</summary><p>Put it in the access notes when you book: lockbox, key safe, smart lock or a key pickup. We never share access details.</p></details>
+<details><summary>Do you do windows?</summary><p>Our sister business Tidewater Windows does. Tick the windows in the quote and you get 10% off them.</p></details>
+</div></div></section>
+
+<section class="alt" id="hosts"><div class="w split">
+<div><h2>Got a few listings?</h2>
+<p class="lead">Send us the details and we’ll come back with one rate and a regular schedule built around your checkouts.</p></div>
+<details class="pfd"><summary class="btn ghost">Tell us about your listings</summary>
 <div class="box pf" id="pform">
 <div class="two"><div><label for="pn">Your name</label><input id="pn" autocomplete="name"></div><div><label for="pc">Number of listings</label><select id="pc"><option>2</option><option selected>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></div></div>
 <div class="two"><div><label for="pe">Email</label><input id="pe" type="email" inputmode="email" autocomplete="email"></div><div><label for="pp">Mobile</label><input id="pp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
 <label for="ps">Suburbs</label><input id="ps" placeholder="For example Manly, Freshwater, Dee Why">
 <label for="pl">Airbnb calendar export links <span style="font-weight:500">(optional, one per line)</span></label><textarea id="pl" placeholder="One link per listing"></textarea>
 <label for="pm">Anything else <span style="font-weight:500">(optional)</span></label><textarea id="pm" placeholder="Linen hire, key handover, how many cleans a week"></textarea>
-<button class="btn" id="pgo" type="button" style="width:100%;margin-top:18px">Ask for a portfolio rate</button><div class="err" id="perr" role="alert"></div>
-<div id="pdone" class="hidden"></div></div></div></section>
+<button class="btn" id="pgo" type="button" style="width:100%;margin-top:18px">Ask for a rate</button><div class="err" id="perr" role="alert"></div>
+<div id="pdone" class="hidden"></div></div></details></div></section>
 
-<section id="areas"><div class="w"><h2>Areas we cover</h2>
-<p class="lead">Sydney’s Northern Beaches, from Manly to Palm Beach.</p>
-<ul class="areas">
-<li><a href="manly/">Manly</a></li><li><a href="fairlight/">Fairlight</a></li><li><a href="freshwater/">Freshwater</a></li><li><a href="curl-curl/">Curl Curl</a></li><li><a href="dee-why/">Dee Why</a></li><li><a href="collaroy/">Collaroy</a></li><li><a href="narrabeen/">Narrabeen</a></li><li><a href="mona-vale/">Mona Vale</a></li><li><a href="newport/">Newport</a></li><li><a href="avalon-beach/">Avalon Beach</a></li><li><a href="palm-beach/">Palm Beach</a></li>
-</ul></div></section>
-
-<section class="alt" id="faq"><div class="w"><h2>Questions</h2>
-<div class="faq">
-<details><summary>How does billing work?</summary><p>You pay a deposit when you book. After the clean is complete, the balance is charged to the same card.</p></details>
-<details><summary>What if I need to cancel or move a clean?</summary><p>Changes are free up to 24 hours before the clean. Inside 24 hours the deposit is kept.</p></details>
-<details><summary>Do you bring supplies and linen?</summary><p>We bring cleaning products and equipment. We can wash and remake your own linen, or supply fresh sets with linen hire.</p></details>
-<details><summary>Can you line up cleans with my Airbnb calendar?</summary><p>Yes. Choose “After every checkout” when you book and paste your calendar export link. We use it to plan a clean after each guest leaves.</p></details>
-<details><summary>Will you be finished before my guests arrive?</summary><p>Tell us when your next guests check in and the booking form shows a rough finish time. If it’s tight, pick an earlier start or same-day turnaround.</p></details>
-<details><summary>How do you get in?</summary><p>Tell us in the access notes when you book: lockbox, key safe, smart lock or a key pickup. We never share access details.</p></details>
-<details><summary>Do you clean windows?</summary><p>Our sister business Tidewater Windows does. Tick the window clean in the quote and you get 10% off the windows.</p></details>
-<details><summary>Which areas do you cover?</summary><p>Sydney’s Northern Beaches, from Manly to Palm Beach.</p></details>
-</div></div></section>
+<section id="areas" class="areas-s"><div class="w">
+<p>We clean across the Northern Beaches: <a href="manly/">Manly</a>, <a href="fairlight/">Fairlight</a>, <a href="freshwater/">Freshwater</a>, <a href="curl-curl/">Curl Curl</a>, <a href="dee-why/">Dee Why</a>, <a href="collaroy/">Collaroy</a>, <a href="narrabeen/">Narrabeen</a>, <a href="mona-vale/">Mona Vale</a>, <a href="newport/">Newport</a>, <a href="avalon-beach/">Avalon Beach</a>, <a href="palm-beach/">Palm Beach</a> and everywhere in between.</p>
+</div></section>
 </main>
 
-<svg class="fw" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C240 70 480 0 720 35S1200 70 1440 30V70H0Z" fill="#0e2a35"/></svg>
-<footer><div class="w"><div><b>Salt &amp; Linen</b><br>Turnover cleaning, Northern Beaches NSW</div>
-<nav aria-label="Footer"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#hosts">Several listings</a><a href="#areas">Areas</a><a href="#faq">FAQ</a><a href="#book">Book a clean</a></nav>
+<footer><div class="w"><div><b>Salt &amp; Linen</b><br>Airbnb cleaning on the Northern Beaches</div>
+<nav aria-label="Footer"><a href="#services">What we do</a><a href="#pricing">Prices</a><a href="#faq">Questions</a><a href="#hosts">Several listings</a><a href="#book">Book a clean</a><a href="https://craigstarling-eng.github.io/tidewater-windows/">Tidewater Windows</a></nav>
 <div>Prices include GST.<br>© <span id="yr">2026</span> Salt &amp; Linen</div></div></footer>
 
 <div class="mbar" id="mbar" aria-hidden="true"><div><span>Your quote</span><b id="mt">$0</b></div><a class="btn" href="#book" tabindex="-1">Book a clean</a></div>
@@ -181,7 +189,7 @@ function hours(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value;if(s=="c
  var h=1.5+.5*(b-1)+.5*(ba-1);document.querySelectorAll("#extras input:checked").forEach(function(x){if(x.dataset.n=="Oven clean")h+=.5;if(x.dataset.n=="Fridge clean")h+=.25});
  return s=="deep"?h*2:h}
 function calc(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value,n=[],clean;
- var isCheck=s=="check";$("extras").classList.toggle("hidden",isCheck);
+ var isCheck=s=="check";$("xw").classList.toggle("hidden",isCheck);
  $("lhp").textContent="+"+money(LINEN_HIRE*b);
  if(isCheck){clean=CHECK}else{
   clean=BASE[b]+(ba-1)*BATH;if(s=="deep")clean=Math.round(clean*DEEP/5)*5;
@@ -193,6 +201,7 @@ function calc(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value,n=[],clea
  var t=Math.round((clean+w)*100)/100,dep=Math.round(t*30)/100;
  $("qt").textContent=$("bt").textContent=$("mt").textContent=money(t);
  $("qd").textContent=$("bdp").textContent=money(dep);
+ var nx=document.querySelectorAll("#extras input:checked").length;$("xs").textContent=nx?"Extras ("+nx+" added)":"Add extras";
  $("ss").textContent=SVN[s];$("sz").textContent=b+" bed, "+ba+" bath";$("sx").textContent=n.length?n.join(", "):"None";
  est();return{total:t,deposit:dep,names:n,service:SVN[s]}}
 function est(){var h=hours(),st=$("tm").value.split(":"),fin=+st[0]*60+(+st[1])+Math.round(h*60),ci=$("ci").value,e=$("est");
@@ -233,7 +242,7 @@ $("go").onclick=function(){var q=calc(),e=$("err");e.textContent="";
   "Service: "+q.service,"Bedrooms: "+$("bd").value,"Bathrooms: "+$("ba").value,"Extras: "+(q.names.join(", ")||"none"),
   "How often: "+($("rp").value=="every"?"After every checkout":"Just this once")];
  if($("rp").value=="every")L.push("Calendar link: "+$("ic").value.trim());
- L.push("Access notes: "+($("nt").value.trim()||"none"),"Total: "+money(q.total),"Deposit: "+money(q.deposit),"Terms and balance charge accepted: yes");
+ L.push("Access notes: "+($("nt").value.trim()||"none"),"Total: "+money(q.total),"Deposit: "+money(q.deposit),"Cancellation terms accepted: yes");
  var mail="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent(q.service+" "+niceDate($("dt").value)+" - "+$("nm").value.trim())+"&body="+encodeURIComponent(L.join("\n"));
  var o=$("done");
  o.innerHTML="<h3>One last step</h3><p>"+esc(q.service)+", "+esc(niceDate($("dt").value))+" at "+esc($("tm").value)+", "+esc($("ad").value)+".<br>Total "+money(q.total)+", deposit "+money(q.deposit)+".</p>"+
