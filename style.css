@@ -16,7 +16,8 @@ p{margin:0 0 14px;max-width:62ch}
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:var(--linen);border-bottom:1px solid var(--bd)}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1.05}
+.logo small{display:block;font:600 .72rem/1.2 var(--sans);color:var(--mu);letter-spacing:.03em;margin-top:2px}
 .nl{display:flex;gap:24px;align-items:center;font-size:.95rem}
 .nl a{text-decoration:none;color:var(--mu);font-weight:500}.nl a:hover{color:var(--tx)}
 
