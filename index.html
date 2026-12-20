@@ -34,6 +34,7 @@
 <label for="sv">Service</label><select id="sv"><option value="turn">Turnover clean</option><option value="deep">Deep clean</option><option value="check">Empty-home check</option></select>
 <div class="two" id="sizes"><div><label for="bd">Bedrooms</label><select id="bd"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
 <div><label for="ba">Bathrooms</label><select id="ba"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
+<label for="ar">Where’s the place?</label><select id="ar"><option value="0">Northern Beaches</option><option value="15">Lower North Shore (+$15 travel)</option><option value="30">Upper North Shore (+$30 travel)</option></select>
 <details class="more" id="xw"><summary id="xs">Add extras</summary>
 <div class="extras" id="extras">
 <label class="ck"><input type="checkbox" id="lw" data-p="30" data-n="Linen wash and remake"><span>Linen wash and remake<small>We wash your linen and remake the beds</small></span><em>+$30</em></label>
@@ -71,7 +72,7 @@
 
 <section id="pricing"><div class="w split">
 <div><h2>Prices</h2>
-<p class="lead">Turnover clean with one bathroom, GST in. Each extra bathroom is $30.</p>
+<p class="lead">Turnover clean with one bathroom, GST in. Each extra bathroom is $30. No travel fee on the Northern Beaches.</p>
 <p class="note">Windows are done by our sister business <a href="https://craigstarling-eng.github.io/tidewater-windows/">Tidewater Windows</a>: $17 a window inside and out, $120 minimum, and 10% off when you add it to a clean.</p></div>
 <div>
 <table class="pt"><tbody>
@@ -90,6 +91,8 @@
 <tr><td>Same-day turnaround</td><td>+20%</td></tr>
 <tr><td>Deep clean</td><td>1.75 × turnover price</td></tr>
 <tr><td>Empty-home check</td><td>$45</td></tr>
+<tr><td>Travel, Lower North Shore</td><td>+$15 a visit</td></tr>
+<tr><td>Travel, Upper North Shore</td><td>+$30 a visit</td></tr>
 </tbody></table></div></div></section>
 
 <section id="photos" class="hidden"><div class="w"><h2>Recent cleans</h2>
@@ -147,7 +150,7 @@
 <div id="pdone" class="hidden"></div></div></details></div></section>
 
 <section id="areas" class="areas-s"><div class="w">
-<p>On the Northern Beaches we clean <a href="manly/">Manly</a>, <a href="fairlight/">Fairlight</a>, <a href="freshwater/">Freshwater</a>, <a href="curl-curl/">Curl Curl</a>, <a href="dee-why/">Dee Why</a>, <a href="collaroy/">Collaroy</a>, <a href="narrabeen/">Narrabeen</a>, <a href="mona-vale/">Mona Vale</a>, <a href="newport/">Newport</a>, <a href="avalon-beach/">Avalon Beach</a>, <a href="palm-beach/">Palm Beach</a> and everywhere in between. On the North Shore we clean <a href="mosman/">Mosman</a>, <a href="neutral-bay/">Neutral Bay</a>, <a href="kirribilli/">Kirribilli</a>, <a href="north-sydney/">North Sydney</a>, <a href="lane-cove/">Lane Cove</a>, <a href="chatswood/">Chatswood</a>, and the suburbs around them up to Hornsby.</p>
+<p>On the Northern Beaches we clean <a href="manly/">Manly</a>, <a href="fairlight/">Fairlight</a>, <a href="freshwater/">Freshwater</a>, <a href="curl-curl/">Curl Curl</a>, <a href="dee-why/">Dee Why</a>, <a href="collaroy/">Collaroy</a>, <a href="narrabeen/">Narrabeen</a>, <a href="mona-vale/">Mona Vale</a>, <a href="newport/">Newport</a>, <a href="avalon-beach/">Avalon Beach</a>, <a href="palm-beach/">Palm Beach</a> and everywhere in between. On the North Shore we clean <a href="mosman/">Mosman</a>, <a href="neutral-bay/">Neutral Bay</a>, <a href="kirribilli/">Kirribilli</a>, <a href="north-sydney/">North Sydney</a>, <a href="lane-cove/">Lane Cove</a>, <a href="chatswood/">Chatswood</a>, and the suburbs around them up to Hornsby. North Shore cleans add a travel fee of $15 (Lower North Shore) or $30 (Upper North Shore).</p>
 </div></section>
 </main>
 
@@ -198,7 +201,8 @@ function calc(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value,n=[],clea
  var w=0,wn=Math.max(1,Math.min(80,Math.floor(+$("wn").value)||1));$("wnb").classList.toggle("hidden",!$("wc").checked);
  if($("wc").checked){w=Math.round(Math.max(WIN_MIN,wn*WIN)*(1-WIN_OFF)*100)/100;n.push("Window clean, "+wn+" windows ("+money(w)+")")}
  $("wcp").textContent=$("wc").checked?"+"+money(w):"10% off";
- var t=Math.round((clean+w)*100)/100,dep=Math.round(t*30)/100;
+ var tf=Number($("ar").value)||0;if(tf)n.push("Travel fee ("+money(tf)+")");
+ var t=Math.round((clean+w+tf)*100)/100,dep=Math.round(t*30)/100;
  $("qt").textContent=$("bt").textContent=$("mt").textContent=money(t);
  $("qd").textContent=$("bdp").textContent=money(dep);
  var nx=document.querySelectorAll("#extras input:checked").length;$("xs").textContent=nx?"Extras ("+nx+" added)":"Add extras";
