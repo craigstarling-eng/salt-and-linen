@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salt and Linen | Airbnb turnover cleaning, Northern Beaches and North Shore</title>
-<meta name="description" content="Hotel-standard turnover cleaning for Airbnb hosts on Sydney's Northern Beaches and North Shore. Deep cleans, linen hire, empty-home checks. Instant online quote.">
+<meta name="description" content="Hotel-standard turnover cleaning for Airbnb hosts on Sydney's Northern Beaches and North Shore. Deep cleans, linen washing, empty-home checks. Instant online quote.">
 <meta name="theme-color" content="#8fcfdc">
 <link rel="canonical" href="https://craigstarling-eng.github.io/salt-and-linen/">
 <meta property="og:type" content="website">
@@ -35,10 +35,10 @@
 <div class="two" id="sizes"><div><label for="bd">Bedrooms</label><select id="bd"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
 <div><label for="ba">Bathrooms</label><select id="ba"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div></div>
 <label for="ar">Where’s the place?</label><select id="ar"><option value="0">Northern Beaches</option><option value="15">Lower North Shore (+$15 travel)</option><option value="30">Upper North Shore (+$30 travel)</option></select>
+<div id="lnw"><label for="ln">Linen</label><select id="ln"><option value="own">My own linen is there, just remake the beds</option><option value="wash">Wash and remake my linen (+$30)</option><option value="hire">Linen hire, on request</option></select>
+<p class="note hidden" id="lnh" style="margin:8px 0 0">We’ll come back to you with a linen hire price before the clean. It isn’t in the total below.</p></div>
 <details class="more" id="xw"><summary id="xs">Add extras</summary>
 <div class="extras" id="extras">
-<label class="ck"><input type="checkbox" id="lw" data-p="30" data-n="Linen wash and remake"><span>Linen wash and remake<small>We wash your linen and remake the beds</small></span><em>+$30</em></label>
-<label class="ck"><input type="checkbox" id="lh" data-per="20" data-n="Linen hire"><span>Linen hire<small>We bring fresh sheets and towels</small></span><em id="lhp">+$40</em></label>
 <label class="ck"><input type="checkbox" data-p="15" data-n="Restock guest supplies"><span>Restock guest supplies<small>Toilet paper, soap, coffee. Supplies at cost</small></span><em>+$15</em></label>
 <label class="ck"><input type="checkbox" data-p="40" data-n="Oven clean">Oven clean<em>+$40</em></label>
 <label class="ck"><input type="checkbox" data-p="25" data-n="Fridge clean">Fridge clean<em>+$25</em></label>
@@ -55,7 +55,7 @@
 <div><h2>What we do every turnover</h2>
 <p class="lead">Same list every time, so nothing gets missed. You get photos of each room when we finish, so you can check from wherever you are.</p></div>
 <div class="list">
-<h3>Bedrooms</h3><p>Beds stripped and remade, surfaces dusted, floors vacuumed. If you don't want to store spare sets, hire linen from us.</p>
+<h3>Bedrooms</h3><p>Beds stripped and remade, surfaces dusted, floors vacuumed. Leave your own linen out and we remake the beds, or ask us about linen hire.</p>
 <h3>Bathrooms</h3><p>Shower, toilet and basin cleaned and sanitised, mirrors and glass done, towels folded, toiletries topped up.</p>
 <h3>Kitchen and living</h3><p>Benches, sink and appliances wiped, dishes put away, bins emptied, floors mopped.</p>
 <h3>For you</h3><p>We tell you about anything left behind, anything broken and anything running low.</p>
@@ -84,7 +84,7 @@
 <h3 class="xh">Extras</h3>
 <table class="pt sm"><tbody>
 <tr><td>Linen wash and remake</td><td>+$30</td></tr>
-<tr><td>Linen hire</td><td>+$20 a bedroom</td></tr>
+<tr><td>Linen hire</td><td>Quoted on request</td></tr>
 <tr><td>Restock guest supplies</td><td>+$15 plus supplies</td></tr>
 <tr><td>Oven</td><td>+$40</td></tr>
 <tr><td>Fridge</td><td>+$25</td></tr>
@@ -129,7 +129,7 @@
 <div class="faq">
 <details><summary>How does billing work?</summary><p>You pay a 30% deposit when you book. Once the clean’s done we email you an invoice for the rest.</p></details>
 <details><summary>What if I need to cancel or move a clean?</summary><p>Changes are free up to 24 hours before the clean. Inside 24 hours the deposit is kept.</p></details>
-<details><summary>Do you bring supplies and linen?</summary><p>We bring all the cleaning gear and products. We can wash and remake your own linen, or bring fresh sets with linen hire.</p></details>
+<details><summary>Do you bring supplies and linen?</summary><p>We bring all the cleaning gear and products. Most hosts keep their own linen on site and we remake the beds with it, or wash and remake it for $30. Linen hire is available on request, and we quote it separately.</p></details>
 <details><summary>Can you line up cleans with my Airbnb calendar?</summary><p>Yes. Pick “After every checkout” when you book and paste your calendar export link. We use it to plan a clean after each guest leaves.</p></details>
 <details><summary>Will you be done before my guests arrive?</summary><p>Tell us when your next guests check in and the booking form shows a rough finish time. If it’s tight, start earlier or add same-day turnaround.</p></details>
 <details><summary>How do you get in?</summary><p>Put it in the access notes when you book: lockbox, key safe, smart lock or a key pickup. We never share access details.</p></details>
@@ -192,12 +192,13 @@ function hours(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value;if(s=="c
  var h=1.5+.5*(b-1)+.5*(ba-1);document.querySelectorAll("#extras input:checked").forEach(function(x){if(x.dataset.n=="Oven clean")h+=.5;if(x.dataset.n=="Fridge clean")h+=.25});
  return s=="deep"?h*2:h}
 function calc(){var s=$("sv").value,b=+$("bd").value,ba=+$("ba").value,n=[],clean;
- var isCheck=s=="check";$("xw").classList.toggle("hidden",isCheck);
- $("lhp").textContent="+"+money(LINEN_HIRE*b);
+ var isCheck=s=="check";$("xw").classList.toggle("hidden",isCheck);$("lnw").classList.toggle("hidden",isCheck);
  if(isCheck){clean=CHECK}else{
   clean=BASE[b]+(ba-1)*BATH;if(s=="deep")clean=Math.round(clean*DEEP/5)*5;
   document.querySelectorAll("#extras input[data-n]").forEach(function(x){if(!x.checked)return;n.push(x.dataset.n);clean+=x.dataset.per?Number(x.dataset.per)*b:Number(x.dataset.p)});
+  var ln=$("ln").value;if(ln=="wash"){clean+=30;n.unshift("Linen wash and remake")}if(ln=="hire")n.unshift("Linen hire (we’ll quote)");
   if($("sd").checked){n.push("Same-day");clean*=SAME_DAY}}
+ $("lnh").classList.toggle("hidden",isCheck||$("ln").value!="hire");
  var w=0,wn=Math.max(1,Math.min(80,Math.floor(+$("wn").value)||1));$("wnb").classList.toggle("hidden",!$("wc").checked);
  if($("wc").checked){w=Math.round(Math.max(WIN_MIN,wn*WIN)*(1-WIN_OFF)*100)/100;n.push("Window clean, "+wn+" windows ("+money(w)+")")}
  $("wcp").textContent=$("wc").checked?"+"+money(w):"10% off";
@@ -213,9 +214,6 @@ function est(){var h=hours(),st=$("tm").value.split(":"),fin=+st[0]*60+(+st[1])+
  var txt="Rough time on site: about "+hh+" hour"+(h==1?"":"s")+", done by about "+f+".";
  var tight=false;if(ci){var c=ci.split(":"),cm=+c[0]*60+(+c[1]);if(fin>cm-30){tight=true;txt+=" That’s close to the "+ci+" check-in. An earlier start would be safer."}}
  e.textContent=txt;e.classList.toggle("warn",tight)}
-// Linen wash and linen hire can't both be picked
-$("lw").addEventListener("change",function(){if(this.checked)$("lh").checked=false});
-$("lh").addEventListener("change",function(){if(this.checked)$("lw").checked=false});
 ["input","change"].forEach(function(ev){$("quote").addEventListener(ev,calc)});
 ["tm","ci"].forEach(function(i){$(i).addEventListener("change",est)});
 $("rp").addEventListener("change",function(){$("icb").classList.toggle("hidden",this.value!="every")});
