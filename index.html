@@ -44,8 +44,7 @@
 <label class="ck"><input type="checkbox" data-p="40" data-n="Oven clean">Oven clean<em>+$40</em></label>
 <label class="ck"><input type="checkbox" data-p="25" data-n="Fridge clean">Fridge clean<em>+$25</em></label>
 <label class="ck"><input type="checkbox" id="sd">Same-day turnaround<em>+20%</em></label></div></details>
-<label class="ck win"><input type="checkbox" id="wc"><span>Do the windows too<small>Done by our sister business, Tidewater Windows</small></span><em id="wcp"></em></label>
-<div class="wn hidden" id="wnb"><input type="number" id="wn" min="1" max="80" value="10" inputmode="numeric" aria-label="Number of windows"><span>windows, inside and out</span></div>
+<input type="checkbox" id="wc" hidden><span id="wcp" hidden></span><div class="hidden" id="wnb"><input type="number" id="wn" value="10" hidden></div>
 <div class="tot"><span>Total, GST in</span><b id="qt" aria-live="polite">$0</b></div>
 <div class="tot sm"><span>Deposit to book (30%)</span><span id="qd"></span></div>
 <a class="btn" href="#book">Book this clean</a></div>
@@ -74,7 +73,7 @@
 <section id="pricing"><div class="w split">
 <div><h2>Prices</h2>
 <p class="lead">Turnover clean with one bathroom, GST in. Each extra bathroom is $30. No travel fee on the Northern Beaches.</p>
-<p class="note">Windows are done by our sister business <a href="https://craigstarling-eng.github.io/tidewater-windows/">Tidewater Windows</a>: $17 a window inside and out, $120 minimum, and 10% off when you add it to a clean.</p></div>
+</div>
 <div>
 <table class="pt"><tbody>
 <tr><td>1 bedroom</td><td>From $120</td></tr>
@@ -134,7 +133,7 @@
 <details><summary>Can you line up cleans with my Airbnb calendar?</summary><p>Yes. Pick “After every checkout” when you book and paste your calendar export link. We use it to plan a clean after each guest leaves.</p></details>
 <details><summary>Will you be done before my guests arrive?</summary><p>Tell us when your next guests check in and the booking form shows a rough finish time. If it’s tight, start earlier or add same-day turnaround.</p></details>
 <details><summary>How do you get in?</summary><p>Put it in the access notes when you book: lockbox, key safe, smart lock or a key pickup. We never share access details.</p></details>
-<details><summary>Do you do windows?</summary><p>Our sister business Tidewater Windows does. Tick the windows in the quote and you get 10% off them.</p></details>
+<details><summary>Do you do windows?</summary><p>Our sister business Tidewater Windows does. Once you’ve booked a clean, you get 10% off your windows.</p></details>
 </div></div></section>
 
 <section class="alt" id="hosts"><div class="w split">
@@ -165,6 +164,7 @@
 // ===== Owner setup =====
 // Your business email and Stripe Payment Link.
 var PAY_LINK="",OWNER_EMAIL="";
+var TW_URL="https://craigstarling-eng.github.io/tidewater-windows/";
 // Real photos only. Put image files in a "photos" folder, then list them like:
 // {src:"photos/manly-kitchen.jpg",caption:"Kitchen reset, Manly"}
 var PHOTOS=[];
@@ -253,7 +253,8 @@ $("go").onclick=function(){var q=calc(),e=$("err");e.textContent="";
   "<div class='acts'><a class='btn' href='"+esc(mail)+"'>Send booking request</a>"+
   (PAY_LINK?"<a class='btn' target='_blank' rel='noopener' href='"+esc(PAY_LINK)+"'>Pay deposit "+money(q.deposit)+"</a>":"")+
   "<button class='btn ghost' type='button' id='cp'>Copy details</button><button class='btn ghost' type='button' id='ed'>Edit booking</button></div>"+
-  "<p id='cpm' class='note' aria-live='polite'></p>";
+  "<p id='cpm' class='note' aria-live='polite'></p>"+
+  "<p class='note tw'>Windows looking salty? Our sister business <a href='"+TW_URL+"' target='_blank' rel='noopener'>Tidewater Windows</a> takes 10% off for Salt &amp; Linen customers. Just mention this booking.</p>";
  $("form").hidden=true;o.hidden=false;o.focus({preventScroll:true});o.scrollIntoView({behavior:"smooth",block:"start"});
  copyBtn($("cp"),$("cpm"),L.join("\n"));
  $("ed").onclick=function(){o.hidden=true;$("form").hidden=false;$("nm").focus()}};
